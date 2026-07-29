@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+/* Load Kunstler Script from local font files. Place the font files at /public/fonts/
+   Expected filenames: KunstlerScript.woff2 and KunstlerScript.woff
+*/
+@font-face {
+  font-family: 'Kunstler Script';
+  src: url('/fonts/KunstlerScript.woff2') format('woff2'),
+       url('/fonts/KunstlerScript.woff') format('woff');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --background: #000000;
+  --foreground: #171717;
+  --accent: #2600af;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+.accent-link {
+  color: var(--accent);
+}
+
+img{
+  /* Use a font size or apply dimensions to an image/box */
+  display: inline-block;
+  
+  /* Apply the custom animation */
+  animation: float-effect 3s ease-in-out infinite;
+}
+
+/* Define the floating path */
+@keyframes float-effect {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px); /* Moves up by 20 pixels */
+  }
+  100% {
+    transform: translateY(0px); /* Returns to original position */
+  }
+}
+
+/* Kunstler Script header styling
+   Note: the actual 'Kunstler Script' font is not bundled here —
+   add a local font file or an external import if you need an exact match.
+*/
+.kunstler-font {
+  font-family: "Kunstler Script", cursive;
+  font-weight: 700;
+  font-style: italic;
+}
+
+/* Animated repeating diagonal lines background */
+.animated-lines {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0; /* Place lines above the page background but below content */
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.9),
+    rgba(255, 255, 255, 0.9) 10px,
+    rgba(255, 255, 255, 0) 10px,
+    rgba(255, 255, 255, 0) 20px
+  );
+  background-size: 200% 100%;
+  animation: swim 10s linear infinite;
+}
+
+.animated-lines::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.9) 0%, transparent 40%),
+    radial-gradient(circle at 30% 70%, rgba(255, 255, 255, 0.75) 0%, transparent 35%),
+    radial-gradient(circle at 60% 25%, rgba(255, 255, 255, 0.85) 0%, transparent 30%),
+    radial-gradient(circle at 80% 55%, rgba(255, 255, 255, 0.7) 0%, transparent 30%),
+    radial-gradient(circle at 50% 85%, rgba(255, 255, 255, 0.8) 0%, transparent 35%);
+  background-size: 15px 15px, 18px 18px, 20px 20px, 16px 16px, 22px 22px;
+  opacity: 0.55;
+  animation: glitter 8s linear infinite;
+}
+
+@keyframes glitter {
+  0%, 100% {
+    background-position: 0 0, 0 0, 0 0, 0 0, 0 0;
+  }
+  50% {
+    background-position: 40px 40px, -30px 20px, 20px -30px, -20px 40px, 30px -20px;
+  }
+}
+
+/* Tiny stars layer tiled across the page */
+.animated-lines::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* tiny star dots tiled */
+  background-image: radial-gradient(circle, rgba(255,255,255,0.95) 0.8px, rgba(255,255,255,0.0) 1px);
+  background-size: 36px 36px;
+  opacity: 0.55;
+  mix-blend-mode: screen;
+  animation: twinkle 6s linear infinite;
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.45; transform: translateZ(0); }
+  25% { opacity: 0.7; }
+  50% { opacity: 0.5; }
+  75% { opacity: 0.8; }
+  100% { opacity: 0.45; }
+}
+
+@keyframes floatOrb {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -24px, 0) scale(1.05);
+  }
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes floatImage {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.hero-orb {
+  animation: floatOrb 6s ease-in-out infinite;
+}
+
+.hero-orb-delay {
+  animation-delay: 2s;
+}
+
+.hero-card {
+  animation: riseIn 0.8s ease-out both;
+}
+
+.hero-image {
+  animation: floatImage 5s ease-in-out infinite;
+}
+
+.hero-fade {
+  animation: riseIn 0.9s ease-out both;
+}
+
+.hero-fade-delay {
+  animation: riseIn 1.1s ease-out both;
+}
